@@ -4,7 +4,7 @@ import { AppsyncFunction, GraphqlApi, Resolver } from 'aws-cdk-lib/aws-appsync';
 import { join } from 'node:path';
 import { Table } from 'aws-cdk-lib/aws-dynamodb';
 import { inlineBuilder } from '../src/shared/inlineBuilder';
-import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
+import { createRdsPostgres } from '../src/shared/rdsPostgres';
 
 type MthCdkStackProps = {
   stage: string;
@@ -23,7 +23,7 @@ export class MthCdkStack extends cdk.Stack {
         join(__dirname, '../src/appsync/schema.graphql'),
       ),
       logConfig: {
-        fieldLogLevel: cdk.aws_appsync.FieldLogLevel.ALL,
+        fieldLogLevel: cdk.aws_appsync.FieldLogLevel.ALL
       },
       xrayEnabled: true,
       authorizationConfig: {
@@ -87,6 +87,12 @@ export class MthCdkStack extends cdk.Stack {
           }
         `),
     });
+
+    createRdsPostgres(this, {
+      stackName,
+      dbUsername: 'mhellams',
+      stage,
+    })
 
     // END OF CONSTRUCTOR
   }
