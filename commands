@@ -1,0 +1,1 @@
+aws --profile mth-personal --region us-east-1 ssm start-session --target i-0813e1c068b94a824 --document-name AWS-StartPortForwardingSession --parameters '{"portNumber":["5432"],"localPortNumber":["15432"]}'
