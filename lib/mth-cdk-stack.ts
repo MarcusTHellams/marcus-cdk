@@ -88,28 +88,28 @@ export class MthCdkStack extends cdk.Stack {
         `),
     });
 
-    const { rdsInstance, rdsSecurityGroup, dbSecret } = createRdsPostgres(this, {
-      stackName,
-      dbUsername: 'mhellams',
-      stage,
-    });
+    // const { rdsInstance, rdsSecurityGroup, dbSecret } = createRdsPostgres(this, {
+    //   stackName,
+    //   dbUsername: 'mhellams',
+    //   stage,
+    // });
 
-    // Lambda function to access RDS using Prisma and credentials from Secrets Manager
-    const dbLambda = new cdk.aws_lambda_nodejs.NodejsFunction(this, `${stackName}-db-lambda`, {
-      entry: join(__dirname, '../src/lambda/dbHandler.ts'),
-      runtime: cdk.aws_lambda.Runtime.NODEJS_18_X,
-      vpc: rdsInstance.vpc,
-      securityGroups: [rdsSecurityGroup],
-      vpcSubnets: { subnetType: cdk.aws_ec2.SubnetType.PRIVATE_WITH_EGRESS },
-      environment: {
-        DB_SECRET_ARN: dbSecret.secretArn,
-      },
-    });
+    // // Lambda function to access RDS using Prisma and credentials from Secrets Manager
+    // const dbLambda = new cdk.aws_lambda_nodejs.NodejsFunction(this, `${stackName}-db-lambda`, {
+    //   entry: join(__dirname, '../src/lambda/dbHandler.ts'),
+    //   runtime: cdk.aws_lambda.Runtime.NODEJS_18_X,
+    //   vpc: rdsInstance.vpc,
+    //   securityGroups: [rdsSecurityGroup],
+    //   vpcSubnets: { subnetType: cdk.aws_ec2.SubnetType.PRIVATE_WITH_EGRESS },
+    //   environment: {
+    //     DB_SECRET_ARN: dbSecret.secretArn,
+    //   },
+    // });
 
     // Grant Lambda permission to read the secret
-    dbSecret.grantRead(dbLambda);
+    // dbSecret.grantRead(dbLambda);
     // Grant Lambda permission to connect to RDS
-    rdsInstance.grantConnect(dbLambda);
+    // rdsInstance.grantConnect(dbLambda);
 
     // END OF CONSTRUCTOR
   }
